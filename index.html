@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PantryPal Recipe Generator</title>
+</head>
+<body>
+    <h1>Welcome to PantryPal</h1>
+    <p>This is a simple recipe generator that helps you find recipes based on the ingredients you have.</p>
+    <form id="recipe-form">
+        <label for="ingredients">Enter ingredients (comma separated):</label><br>
+        <input type="text" id="ingredients" name="ingredients"><br>
+        <button type="submit">Generate Recipe</button>
+    </form>
+    <div id="recipe-output"></div>
+
+    <script>
+        document.getElementById('recipe-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const ingredients = document.getElementById('ingredients').value.split(',').map(i => i.trim());
+            // Logic to generate recipe goes here
+            document.getElementById('recipe-output').innerHTML = 'Generated recipe based on: ' + ingredients.join(', ');
+        });
+    </script>
+</body>
+</html>
